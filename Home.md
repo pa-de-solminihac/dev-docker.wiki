@@ -7,6 +7,6 @@
 ExecStart=/usr/bin/docker daemon --insecure-registry host.domain.tld:5000 -H fd:// --exec-opt native.cgroupdriver=cgroupfs
 ```
 
-* sous **debian**, voir le fichier `/etc/default/docker` ou `/var/lib/boot2docker/profile`
+* sous **debian**, voir le fichier `/etc/default/docker`
 
-* sous **OS X** ou **Windows**, dev-docker s'en charge tout seul.
+* sous **OS X** ou **Windows**, dev-docker s'en charge tout seul (en modifiant le fichier `/var/lib/boot2docker/profile`)
