@@ -58,7 +58,8 @@ Options +FollowSymlinks
 ```
 # Personalisation
 Il est tout à fait possible d'ajouter de nouveaux filtres, notamment pour gérer un site multilingue.
-**Remarque:** L'ordre est important, il faut donc ajouter vos filtres avant le filtre général `Autres sites`
+
+**Remarque:** L'ordre est important, il faut donc ajouter vos filtres avant le filtre général `##Autres sites`
 
 ## Exemple
 
