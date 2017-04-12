@@ -1,5 +1,5 @@
 # Gérer le HTTPS
-Afin de pouvoir utiliser le protocole HTTPS sur vos sites, il faut configurer apache pour écouter le port 443.
+Afin de pouvoir utiliser le protocole HTTPS sur vos sites, il faut ajouter un vhosts dans la configuration apache (~/dev/apache/user.conf) pour écouter le port 443.
 Il faut aussi générer des certificats SSL.
 
 **Remarque:** Il faut relancer le service apache pour appliquer les modifications.
