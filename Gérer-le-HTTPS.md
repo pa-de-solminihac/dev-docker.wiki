@@ -1,34 +1,44 @@
 # Gérer le HTTPS
-Afin de pouvoir utiliser le protocole HTTPS sur vos sites, il faut ajouter un vhost dans la configuration apache (~/dev/apache/user.conf) pour écouter le port 443.
-Il faut aussi générer des certificats SSL.
 
-**Remarque:** Il faut relancer le service apache pour appliquer les modifications.
+- Afin de pouvoir utiliser le protocole HTTPS sur vos sites, il faut ajouter un VirtualHost dans la configuration Apache. Ce VirtualHost écoute sur le port standard HTTPS (port 443).
 
-## Modifier la configuration apache (user.conf)
+- Il faut aussi générer des certificats SSL.
+
+**Remarque:** Il faudra relancer dev-docker pour que soient prises en compte les modifications.
+
+## Modifier la configuration Apache
+
+On va travailler avec un VirtualHost HTTPS faisant correspondre à chaque domaine en https://*.user.domain.com au dossier /var/www/html/* lui correspondant.
+
+On crée donc un fichier `~/dev/apache/user.conf` 
 
 ```
 <VirtualHost *:443>
     ServerAdmin user@domain.com
-    ServerName user.domain.com
-    ServerAlias *.user.domain.com
     UseCanonicalName Off
     VirtualDocumentRoot /var/www/html/%1
+    ServerName user_hostname
+    ServerAlias *.user.domain.com
+    ErrorLog /var/log/dockersite/user.domain.com-error_log
+    CustomLog /var/log/dockersite/user.domain.com-access_log dockersite
     SSLEngine on
-    SSLCertificateFile /etc/apache2/dockersite/user.domain.com/host.pem
-    SSLCertificateKeyFile /etc/apache2/dockersite/user.domain.com/host.key
+    SSLCertificateFile /etc/apache2/dockersite/MyCompany/host.pem
+    SSLCertificateKeyFile /etc/apache2/dockersite/MyCompany/host.key
 </VirtualHost>
 ```
 
 ## Générer des certificats SSL
 
-* Créer un dossier `user.domain.com` à côté de votre fichier de configuration apache (~/dev/apache2/user.conf)
-* Depuis un terminal se placer dans ce nouveau dossier et lancer les commandes suivantes
-
-Lorsque l'on vous demandera le common name, entrez : `*.user.domain.com`
+- *Depuis l'intérieur du container*, lancer les commandes suivantes, en adaptant les valeurs des variables `USER_COMPANY` et `USER_DOMAIN` à votre cas :
 
 ```
+USER_COMPANY="MyCompany"
+USER_DOMAIN="*.user.domain.com"
+# generate self signed wildcard certificate
+mkdir /etc/apache2/dockersite/$USER_COMPANY
+cd /etc/apache2/dockersite/$USER_COMPANY
 openssl genrsa 2048 > host.key
-openssl req -new -x509 -nodes -sha1 -days 3650 -key host.key > host.cert
+openssl req -subj "/CN=$USER_DOMAIN/O=$USER_COMPANY/C=FR" -new -x509 -nodes -sha1 -days 3650 -key host.key > host.cert
 openssl x509 -noout -fingerprint -text < host.cert > host.info
 cat host.cert host.key > host.pem
 chmod 400 host.key host.pem
