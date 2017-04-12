@@ -4,8 +4,6 @@
 
 - Il faut aussi générer des certificats SSL.
 
-**Remarque:** Il faudra relancer dev-docker pour que soient prises en compte les modifications.
-
 ## Modifier la configuration Apache
 
 On va travailler avec un VirtualHost HTTPS faisant correspondre à chaque domaine en `https://*.user.domain.com` au dossier `/var/www/html/*` lui correspondant.
@@ -44,3 +42,5 @@ openssl x509 -noout -fingerprint -text < host.cert > host.info
 cat host.cert host.key > host.pem
 chmod 400 host.key host.pem
 ```
+
+**Remarque:** Il faudra ensuite relancer `dev-docker` pour que soient prises en compte les modifications
