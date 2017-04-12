@@ -20,8 +20,11 @@ Il faut aussi générer des certificats SSL.
 ```
 
 ## Générer des certificats SSL
-Lorsque l'on vous demandera le common name, entrez : `*.user.domain.com`
 
+* Créer un dossier `user.domain.com` à côté de votre fichier de configuration apache (~/dev/apache2/user.conf)
+* Depuis un terminal se placer dans ce nouveau dossier et lancer les commandes suivantes
+
+Lorsque l'on vous demandera le common name, entrez : `*.user.domain.com`
 
 ```
 openssl genrsa 2048 > host.key
