@@ -32,9 +32,10 @@ On crée donc un fichier `~/dev/apache/user.conf`
 - *Depuis l'intérieur du container*, lancer les commandes suivantes, en adaptant les valeurs des variables `USER_COMPANY` et `USER_DOMAIN` à votre cas :
 
 ```
+### VARIABLES ###
 USER_COMPANY="MyCompany"
 USER_DOMAIN="*.user.domain.com"
-# generate self signed wildcard certificate
+### /VARIABLES ###
 mkdir /etc/apache2/dockersite/$USER_COMPANY
 cd /etc/apache2/dockersite/$USER_COMPANY
 openssl genrsa 2048 > host.key
