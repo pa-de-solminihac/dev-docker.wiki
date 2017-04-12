@@ -8,7 +8,7 @@
 
 ## Modifier la configuration Apache
 
-On va travailler avec un VirtualHost HTTPS faisant correspondre à chaque domaine en https://*.user.domain.com au dossier /var/www/html/* lui correspondant.
+On va travailler avec un VirtualHost HTTPS faisant correspondre à chaque domaine en `https://*.user.domain.com` au dossier `/var/www/html/*` lui correspondant.
 
 On crée donc un fichier `~/dev/apache/user.conf` 
 
