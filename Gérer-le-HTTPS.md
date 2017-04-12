@@ -20,3 +20,13 @@ Il faut aussi générer des certificats SSL.
 ```
 
 ## Générer des certificats SSL
+Lorsque l'on vous demandera le common name, entrez : `*.user.domain.com`
+
+
+```
+openssl genrsa 2048 > host.key
+openssl req -new -x509 -nodes -sha1 -days 3650 -key host.key > host.cert
+openssl x509 -noout -fingerprint -text < host.cert > host.info
+cat host.cert host.key > host.pem
+chmod 400 host.key host.pem
+```
