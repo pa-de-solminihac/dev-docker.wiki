@@ -15,6 +15,16 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker.service
 ```
 
-* sous **debian**, voir le fichier `/etc/default/docker`
+* sous **debian**, créer le fichier `/etc/docker/daemon.json` et ajouter : 
+```
+{
+    "insecure-registries" : [ "hostname.cloudapp.net:5000" ]
+}
+```
+puis restart docker
 
+```
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+```
 * sous **OS X** ou **Windows**, dev-docker s'en charge tout seul (en modifiant le fichier `/var/lib/boot2docker/profile`)
