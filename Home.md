@@ -7,7 +7,7 @@
 Créer un fichier `/etc/systemd/system/docker.service` pour ajouter l'option `--insecure-registry host.domain.tld:5000` au démarrage du serveur docker :
 ```
 [Service]
-ExecStart=/usr/bin/docker daemon --insecure-registry registry.domain.com:5000 -H fd://
+ExecStart=/usr/bin/dockerd --insecure-registry registry.domain.com:5000 -H fd://
 ```
 Relancer le serveur docker : 
 ```
