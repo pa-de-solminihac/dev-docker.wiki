@@ -15,10 +15,13 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker.service
 ```
 
-* sous **debian**, créer le fichier `/etc/docker/daemon.json` et ajouter : 
+* sous **debian**, voir le fichier `/etc/default/docker`
+
+* sous **Ubuntu 16.04**, créer le fichier `/etc/docker/daemon.json` et ajouter :
+
 ```
 {
-    "insecure-registries" : [ "hostname.cloudapp.net:5000" ]
+    "insecure-registries" : [ "registry.domain.com:5000" ]
 }
 ```
 puis restart docker
