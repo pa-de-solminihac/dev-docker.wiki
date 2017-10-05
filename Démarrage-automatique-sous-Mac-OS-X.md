@@ -4,9 +4,11 @@
 
 2. Remplacer `/path/to/dev-docker` par le *chemin absolu* vers votre dossier `dev-docker`
 
-2. Enregistrer le fichier obtenu dans `~/Library/LaunchAgents/com.pa-de-solminihac.dev-docker.plist`
+3. Enregistrer le fichier obtenu dans `~/Library/LaunchAgents/com.pa-de-solminihac.dev-docker.plist`
 
-3. Activer le lancement au démarrage de la session en exécutant cette commande : 
+4. Activer le lancement au démarrage de la session en exécutant cette commande : 
 ```
 launchctl load ~/Library/LaunchAgents/com.pa-de-solminihac.dev-docker.plist
 ```
+
+5. Il faut ensuite s'assurer que le script pourra bien démarrer sans demander de mot de passe : [Démarrage sans demander de mot de passe sous Mac OS X](https://github.com/pa-de-solminihac/dev-docker/wiki/D%C3%A9marrage-sans-demander-de-mot-de-passe-sous-Mac-OS-X)
